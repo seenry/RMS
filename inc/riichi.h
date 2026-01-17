@@ -35,6 +35,12 @@ tiles_t* create_tile_set(
 tid_t* build_wall(tiles_t* tile_set);
 void permute_wall(tid_t* wall, uint32_t len);
 
+cfg_t* create_config(
+  tiles_t* tile_set, uint32_t dead_wall_size,
+  uint32_t hand_size, uint8_t n_players);
 game_t* create_game(cfg_t* config);
+void destroy_game(game_t* game);
 
-void sort_hand(tid_t* hand, int hand_size);
+extern const char* standard_tile_names[];
+void print_hand(tid_t* hand, uint32_t hand_size, const char** disp_names);
+void sort_hand(tid_t* hand, uint32_t hand_size);

@@ -49,7 +49,19 @@ tid_t* build_wall(tiles_t* tile_set) {
 
   return wall;
 }
+cfg_t* create_config(
+  tiles_t* tile_set, uint32_t dead_wall_size,
+  uint32_t hand_size, uint8_t n_players) {
+  cfg_t* config = (cfg_t*) malloc(sizeof(cfg_t));
+  IS_VALID(config);
 
+  config->tile_set = tile_set;
+  config->dead_wall_size = dead_wall_size;
+  config->hand_size = hand_size;
+  config->n_players = n_players;
+
+  return config;
+}
 game_t* create_game(cfg_t* config) {
   game_t* game = (game_t*) malloc(sizeof(game_t));
   IS_VALID(game);
@@ -79,6 +91,20 @@ void destroy_game(game_t* game) {
   free(game->hands);
   free(game->wall);
   free(game);
+}
+
+const char* standard_tile_names[] = {
+  "\x1b[31m1\x1b[0m", "\x1b[31m2\x1b[0m", "\x1b[31m3\x1b[0m", "\x1b[31m4\x1b[0m", "\x1b[31m5\x1b[0m", "\x1b[31m6\x1b[0m", "\x1b[31m7\x1b[0m", "\x1b[31m8\x1b[0m", "\x1b[31m9\x1b[0m",
+  "\x1b[32m1\x1b[0m", "\x1b[32m2\x1b[0m", "\x1b[32m3\x1b[0m", "\x1b[32m4\x1b[0m", "\x1b[32m5\x1b[0m", "\x1b[32m6\x1b[0m", "\x1b[32m7\x1b[0m", "\x1b[32m8\x1b[0m", "\x1b[32m9\x1b[0m",
+  "\x1b[34m1\x1b[0m", "\x1b[34m2\x1b[0m", "\x1b[34m3\x1b[0m", "\x1b[34m4\x1b[0m", "\x1b[34m5\x1b[0m", "\x1b[34m6\x1b[0m", "\x1b[34m7\x1b[0m", "\x1b[34m8\x1b[0m", "\x1b[34m9\x1b[0m",
+  "E", "S", "W", "N",
+  "W", "G", "R"
+};
+void print_hand(tid_t* hand, uint32_t hand_size, const char** disp_names) {
+  for (uint32_t i = 0; i < hand_size; i++) {
+    printf("%s ", disp_names[hand[i]]);
+  }
+  printf("\n");
 }
 
 void sort_hand(tid_t* hand, uint32_t hand_size) {
