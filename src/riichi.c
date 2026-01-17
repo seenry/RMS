@@ -8,7 +8,7 @@
 
 tiles_t* create_tile_set(
   uint32_t n_suits, uint32_t suit_size, uint32_t n_winds,
-  uint32_t n_honors, uint32_t tiles_per_type) {
+  uint32_t n_dragons, uint32_t tiles_per_type) {
 
   tiles_t* new_set = (tiles_t*) malloc(sizeof(tiles_t));
   IS_VALID(new_set);
@@ -16,10 +16,10 @@ tiles_t* create_tile_set(
   new_set->n_suits = n_suits;
   new_set->suit_size = suit_size;
   new_set->n_winds = n_winds;
-  new_set->n_honors = n_honors;
+  new_set->n_dragons = n_dragons;
   new_set->tiles_per_type = tiles_per_type;
-  new_set->n_unique = n_suits * suit_size + n_winds + n_honors;
-  new_set->total = (n_suits * suit_size + n_winds + n_honors) * tiles_per_type;
+  new_set->n_unique = n_suits * suit_size + n_winds + n_dragons;
+  new_set->total = (n_suits * suit_size + n_winds + n_dragons) * tiles_per_type;
 
   return new_set;
 }

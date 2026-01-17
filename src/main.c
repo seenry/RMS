@@ -13,7 +13,7 @@ int main() {
   printf("Number of suits: %d\n", std_set->n_suits);
   printf("Suit size: %d\n", std_set->suit_size);
   printf("Number of winds: %d\n", std_set->n_winds);
-  printf("Number of honors: %d\n", std_set->n_honors);
+  printf("Number of honors: %d\n", std_set->n_dragons);
   printf("Tiles per type: %d\n", std_set->tiles_per_type);
 
   cfg_t* config = create_config(std_set, 14, 13, 4);

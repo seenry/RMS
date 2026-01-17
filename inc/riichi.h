@@ -8,7 +8,7 @@ typedef struct {
   uint32_t n_suits;
   uint32_t suit_size;
   uint32_t n_winds;
-  uint32_t n_honors;
+  uint32_t n_dragons;
   uint32_t n_unique;
   uint32_t tiles_per_type;
   tid_t total;
@@ -28,9 +28,23 @@ typedef struct {
   uint32_t wall_idx;
 } game_t;
 
+typedef struct {
+  struct {
+    uint32_t n_sets;
+    uint32_t n_pairs;
+  } std;
+  struct {
+    uint32_t n_pairs;
+  } chitoi;
+  struct {
+    uint32_t n_honors;
+    uint8_t needs_pair;
+  } orphans;
+} shanten_t;
+
 tiles_t* create_tile_set(
   uint32_t n_suits, uint32_t suit_size, uint32_t n_winds,
-  uint32_t n_honors, uint32_t tiles_per_type);
+  uint32_t n_dragons, uint32_t tiles_per_type);
 
 tid_t* build_wall(tiles_t* tile_set);
 void permute_wall(tid_t* wall, uint32_t len);
