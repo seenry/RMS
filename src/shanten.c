@@ -1,0 +1,2 @@
+#include "shanten.h"
+

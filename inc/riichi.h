@@ -22,25 +22,16 @@ typedef struct {
 } cfg_t;
 
 typedef struct {
+  uint32_t* hand;
+  uint32_t hand_size;
+} hand_t;
+
+typedef struct {
   cfg_t* config;
-  tid_t** hands;
+  hand_t* hands;
   tid_t* wall;
   uint32_t wall_idx;
 } game_t;
-
-typedef struct {
-  struct {
-    uint32_t n_sets;
-    uint32_t n_pairs;
-  } std;
-  struct {
-    uint32_t n_pairs;
-  } chitoi;
-  struct {
-    uint32_t n_honors;
-    uint8_t needs_pair;
-  } orphans;
-} shanten_t;
 
 tiles_t* create_tile_set(
   uint32_t n_suits, uint32_t suit_size, uint32_t n_winds,
@@ -56,5 +47,4 @@ game_t* create_game(cfg_t* config);
 void destroy_game(game_t* game);
 
 extern const char* standard_tile_names[];
-void print_hand(tid_t* hand, uint32_t hand_size, const char** disp_names);
-void sort_hand(tid_t* hand, uint32_t hand_size);
+void print_hand(hand_t* hand, const char** disp_names);

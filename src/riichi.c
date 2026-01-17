@@ -68,14 +68,15 @@ game_t* create_game(cfg_t* config) {
 
   game->config = config;
   game->wall = build_wall(config->tile_set);
-  game->hands = (tid_t**) malloc(sizeof(tid_t*) * config->n_players);
+  game->hands = (hand_t*) malloc(sizeof(hand_t) * config->n_players);
   IS_VALID(game->hands);
 
   for (uint8_t i = 0; i < config->n_players; i++) {
-    game->hands[i] = (tid_t*) malloc(sizeof(tid_t) * config->hand_size);
-    IS_VALID(game->hands[i]);
+    game->hands[i].hand_size = config->tile_set->n_unique;
+    game->hands[i].hand = (uint32_t*) calloc(config->tile_set->n_unique, sizeof(uint32_t));
+    IS_VALID(game->hands[i].hand);
     for (uint32_t j = 0; j < config->hand_size; j++) {
-      game->hands[i][j] = game->wall[i * config->hand_size + j];
+      game->hands[i].hand[game->wall[i * config->hand_size + j]]++;
     }
   }
   game->wall_idx = config->n_players * config->hand_size;
@@ -86,7 +87,7 @@ game_t* create_game(cfg_t* config) {
 
 void destroy_game(game_t* game) {
   for (uint8_t i = 0; i < game->config->n_players; i++) {
-    free(game->hands[i]);
+    free(game->hands[i].hand);
   }
   free(game->hands);
   free(game->wall);
@@ -100,21 +101,11 @@ const char* standard_tile_names[] = {
   "E", "S", "W", "N",
   "W", "G", "R"
 };
-void print_hand(tid_t* hand, uint32_t hand_size, const char** disp_names) {
-  for (uint32_t i = 0; i < hand_size; i++) {
-    printf("%s ", disp_names[hand[i]]);
+void print_hand(hand_t* hand, const char** disp_names) {
+  for (uint32_t i = 0; i < hand->hand_size; i++) {
+    for (uint32_t j = 0; j < hand->hand[i]; j++) {
+      printf("%s ", disp_names[i]);
+    }
   }
   printf("\n");
-}
-
-void sort_hand(tid_t* hand, uint32_t hand_size) {
-  for (uint32_t i = 1; i < hand_size; i++) {
-    int j = i;
-    tid_t current = hand[i];
-    while (j > 0 && hand[j - 1] > current) {
-      hand[j] = hand[j - 1];
-      j--;
-    }
-    hand[j] = current;
-  }
 }
