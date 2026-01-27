@@ -3,6 +3,7 @@
 #include <time.h>
 
 #include "riichi.h"
+#include "shanten.h"
 
 int main() {
   srand(time(NULL));
@@ -23,7 +24,11 @@ int main() {
   printf("Game created with %d players, hand size %d, and dead wall size %d\n",
     game->config->n_players, game->config->hand_size, game->config->dead_wall_size);
 
-  print_hand(game->hands, standard_tile_names);
+  print_hand(game->hands + 0, standard_tile_names);
+
+  shanten_t* scfg = configure_shanten(4, 1, 7, 13, 1);
+  int x = get_shanten(game->hands + 0, game->config->tile_set, scfg);
+  printf("p0 is %d away from tenpai\n", x);
 
   destroy_game(game);
   free(config);
